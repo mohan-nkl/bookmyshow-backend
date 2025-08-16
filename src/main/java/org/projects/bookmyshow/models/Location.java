@@ -1,5 +1,7 @@
 package org.projects.bookmyshow.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -7,8 +9,12 @@ import java.util.List;
 
 @Getter
 @Setter
+@Entity
 public class Location extends BaseModel {
+
+    @OneToMany(mappedBy = "location")
     private List<Theatre> theatres;
+
     private String name;
 }
 
